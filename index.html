@@ -5908,6 +5908,9 @@ const PRESETS=[
  ['Sunny maple',{...TODAY,...{floor:'white',cab:'white',hw:'satin',up:'shelves',ctr:'maple',bs:'penny',sink:'farm',ucl:'on',bar:'brassbar',paint:'yellow',pantry:'mustard'}}],
  ['Gallery gray',{...TODAY,...{win:'bay',floor:'char',cab:'greige',hw:'black',up:'tall',ctr:'grayquartz',bs:'blacksub',sink:'single',ucl:'on',bar:'blackbar',paint:'coolgray',pantry:'lightgray'}}]
 ];
+// every design preset shares these four; "Today" stays the real kitchen
+const PRESET_DEFAULTS={win:'bay',ucl:'on',hood:'slim',cook:'builtin'};
+for(const p of PRESETS.slice(1))Object.assign(p[1],PRESET_DEFAULTS);
 const optOf=(k,id)=>OPTS.find(g=>g.k===k).o.find(o=>o[0]===id);
 const CAB={cream:{lo:'#efe6cf',up:'#efe6cf',st:'edge'},white:{lo:'#f5f4ef',up:'#f5f4ef',st:'shaker'},greige:{lo:'#cbc2b2',up:'#cbc2b2',st:'shaker'},taupe:{lo:'#aa9f90',up:'#aa9f90',st:'shaker'},oakshaker:{lo:'#cdab82',up:'#cdab82',st:'shaker',grain:.35},whiteslab:{lo:'#f6f5f1',up:'#f6f5f1',st:'slab'},graywalnut:{lo:'#6a6864',up:'#6a6864',st:'slab',pen:'#7b4e30'},sage:{lo:'#93a089',up:'#93a089',st:'shaker'},
  navy:{lo:'#25344b',up:'#f5f4ef',st:'shaker'},oak:{lo:'#c49b6c',up:'#c49b6c',st:'slab',grain:1},charcoal:{lo:'#3a3b3d',up:'#3a3b3d',st:'slab'}};
